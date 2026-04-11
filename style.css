@@ -1,0 +1,273 @@
+:root {
+  --page-bg: linear-gradient(135deg, #f4efe6 0%, #e7eef8 100%);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --text-main: #162033;
+  --text-soft: #53627a;
+  --border: rgba(22, 32, 51, 0.12);
+  --shadow: 0 24px 60px rgba(37, 55, 84, 0.18);
+  --priority-bg: #ffe3db;
+  --priority-text: #8c2f10;
+  --status-progress-bg: #fff1bf;
+  --status-progress-text: #7a5800;
+  --status-done-bg: #dff2eb;
+  --status-done-text: #13553c;
+  --tag-bg: #edf2ff;
+  --tag-text: #294b8f;
+  --button-bg: #1d4ed8;
+  --button-bg-hover: #1e40af;
+  --button-danger: #a61b1b;
+  --button-danger-hover: #7f1717;
+  --focus: #0f766e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.todo-card {
+  width: min(100%, 42rem);
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.card-header,
+.section-title-row,
+.toggle-row,
+.action-row {
+  display: flex;
+  align-items: center;
+}
+
+.card-header,
+.action-row {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p,
+dl {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+
+.task-block {
+  margin-top: 1.5rem;
+}
+
+.task-block h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.task-block p {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.meta-item {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  border: 1px solid rgba(22, 32, 51, 0.08);
+}
+
+.meta-item dt {
+  margin-bottom: 0.45rem;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.meta-item dd {
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.priority-high {
+  background: var(--priority-bg);
+  color: var(--priority-text);
+}
+
+.status-in-progress {
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+}
+
+.status-done {
+  background: var(--status-done-bg);
+  color: var(--status-done-text);
+}
+
+.toggle-row {
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.toggle-input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--button-bg);
+}
+
+.toggle-label {
+  font-weight: 600;
+}
+
+.section-title-row {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-title-row h3 {
+  font-size: 1rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-chip {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.action-row {
+  margin-top: 1.75rem;
+}
+
+.action-button {
+  min-width: 7rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  color: #ffffff;
+  background: var(--button-bg);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.action-button:hover {
+  background: var(--button-bg-hover);
+  transform: translateY(-1px);
+}
+
+.action-button.danger {
+  background: var(--button-danger);
+}
+
+.action-button.danger:hover {
+  background: var(--button-danger-hover);
+}
+
+.action-button.secondary {
+  background: #334155;
+}
+
+.action-button.secondary:hover {
+  background: #1f2937;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.todo-card.is-complete .task-block h2,
+.todo-card.is-complete .task-block p {
+  opacity: 0.72;
+}
+
+.todo-card.is-complete .task-block h2 {
+  text-decoration: line-through;
+}
+
+@media (max-width: 640px) {
+  .todo-card {
+    padding: 1.25rem;
+  }
+
+  .card-header,
+  .action-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-button {
+    width: 100%;
+  }
+}
