@@ -5,12 +5,23 @@
   --text-soft: #53627a;
   --border: rgba(22, 32, 51, 0.12);
   --shadow: 0 24px 60px rgba(37, 55, 84, 0.18);
-  --priority-bg: #ffe3db;
-  --priority-text: #8c2f10;
+  --priority-high-bg: #ffe3db;
+  --priority-high-text: #8c2f10;
+  --priority-high-accent: #dc2626;
+  --priority-medium-bg: #fff3cd;
+  --priority-medium-text: #7a5800;
+  --priority-medium-accent: #f59e0b;
+  --priority-low-bg: #d1fae5;
+  --priority-low-text: #065f46;
+  --priority-low-accent: #22c55e;
+  --status-pending-bg: #e0e7ff;
+  --status-pending-text: #3730a3;
   --status-progress-bg: #fff1bf;
   --status-progress-text: #7a5800;
   --status-done-bg: #dff2eb;
   --status-done-text: #13553c;
+  --overdue-bg: #fde8e8;
+  --overdue-text: #991b1b;
   --tag-bg: #edf2ff;
   --tag-text: #294b8f;
   --button-bg: #1d4ed8;
@@ -29,13 +40,17 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "ABeeZee", sans-serif;
+  font-weight: 400;
+  font-style: normal;
   color: var(--text-main);
   background: var(--page-bg);
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -47,18 +62,46 @@ input {
 }
 
 .todo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(100%, 42rem);
   padding: 1.75rem;
+  padding-left: calc(1.75rem + 6px);
   border: 1px solid var(--border);
   border-radius: 1.5rem;
   background: var(--card-bg);
   box-shadow: var(--shadow);
   backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.priority-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: 1.5rem 0 0 1.5rem;
+  transition: background-color 250ms ease;
+}
+
+.priority-indicator.priority-high {
+  background: var(--priority-high-accent);
+}
+
+.priority-indicator.priority-medium {
+  background: var(--priority-medium-accent);
+}
+
+.priority-indicator.priority-low {
+  background: var(--priority-low-accent);
 }
 
 .card-header,
 .section-title-row,
 .toggle-row,
+.status-control-row,
 .action-row {
   display: flex;
   align-items: center;
@@ -68,15 +111,7 @@ input {
 .action-row {
   justify-content: space-between;
   gap: 1rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--text-soft);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin-top: 1rem;
 }
 
 h1,
@@ -91,18 +126,114 @@ h1 {
   font-size: clamp(1.65rem, 4vw, 2.2rem);
 }
 
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.priority-high {
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.priority-medium {
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+}
+
+.priority-low {
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+.status-pending {
+  background: var(--status-pending-bg);
+  color: var(--status-pending-text);
+}
+
+.status-in-progress {
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+}
+
+.status-done {
+  background: var(--status-done-bg);
+  color: var(--status-done-text);
+}
+
 .task-block {
   margin-top: 1.5rem;
 }
 
-.task-block h2 {
+.task-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.task-header-row h2 {
   font-size: 1.4rem;
-  margin-bottom: 0.65rem;
 }
 
 .task-block p {
   color: var(--text-soft);
   line-height: 1.6;
+  margin-top: 0.65rem;
+}
+
+.expand-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 160ms ease;
+}
+
+.expand-toggle:hover {
+  background: #f1f5f9;
+}
+
+.expand-toggle::after {
+  content: "";
+  border: solid var(--text-soft);
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  padding: 4px;
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+  margin-top: -4px;
+}
+
+.expand-toggle[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.collapsible-section {
+  overflow: hidden;
+  max-height: 500px;
+  opacity: 1;
+  transition:
+    max-height 300ms ease,
+    opacity 300ms ease;
+}
+
+.collapsible-section.is-collapsed {
+  max-height: 0;
+  opacity: 0;
 }
 
 .meta-grid {
@@ -117,6 +248,9 @@ h1 {
   border-radius: 1rem;
   background: #f8fafc;
   border: 1px solid rgba(22, 32, 51, 0.08);
+  transition:
+    border-color 250ms ease,
+    background-color 250ms ease;
 }
 
 .meta-item dt {
@@ -130,35 +264,31 @@ h1 {
   font-weight: 600;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.45rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+.overdue-badge {
+  background: var(--overdue-bg);
+  color: var(--overdue-text);
+  font-size: 0.78rem;
+  margin-left: 0.4rem;
+  padding: 0.3rem 0.6rem;
 }
 
-.priority-high {
-  background: var(--priority-bg);
-  color: var(--priority-text);
+.overdue-badge[hidden] {
+  display: none;
 }
 
-.status-in-progress {
-  background: var(--status-progress-bg);
-  color: var(--status-progress-text);
+.todo-card.is-overdue .meta-item:nth-child(2) {
+  border-color: var(--overdue-text);
+  background: var(--overdue-bg);
 }
 
-.status-done {
-  background: var(--status-done-bg);
-  color: var(--status-done-text);
+.todo-card.is-overdue .meta-item:nth-child(2) dd {
+  color: var(--overdue-text);
 }
 
-.toggle-row {
+.toggle-row,
+.status-control-row {
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .toggle-input {
@@ -169,6 +299,17 @@ h1 {
 
 .toggle-label {
   font-weight: 600;
+}
+
+.status-select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  cursor: pointer;
+  color: var(--text-main);
 }
 
 .section-title-row {
@@ -196,6 +337,8 @@ h1 {
   color: var(--tag-text);
   font-size: 0.92rem;
   font-weight: 700;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .action-row {
@@ -238,7 +381,9 @@ h1 {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -252,13 +397,72 @@ input:focus-visible {
   text-decoration: line-through;
 }
 
+.todo-card.is-complete .meta-item:nth-child(2) dd {
+  color: var(--status-done-text);
+}
+
+.todo-card.is-editing .task-block,
+.todo-card.is-editing .meta-grid,
+.todo-card.is-editing .toggle-row,
+.todo-card.is-editing .status-control-row,
+.todo-card.is-editing [aria-labelledby="tags-heading"],
+.todo-card.is-editing .action-row {
+  display: none;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.edit-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.edit-form label > span {
+  display: block;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #f8fafc;
+  color: var(--text-main);
+}
+
+.edit-form textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
 @media (max-width: 640px) {
   .todo-card {
     padding: 1.25rem;
+    padding-left: calc(1.25rem + 6px);
   }
 
   .card-header,
-  .action-row {
+  .action-row,
+  .edit-actions {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -268,6 +472,10 @@ input:focus-visible {
   }
 
   .action-button {
+    width: 100%;
+  }
+
+  .edit-actions .action-button {
     width: 100%;
   }
 }

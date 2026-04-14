@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="logo.png" type="image/x-icon" />
   </head>
@@ -14,44 +20,58 @@
         data-testid="test-todo-card"
         aria-labelledby="todo-card-container"
       >
+        <div
+          class="priority-indicator"
+          data-testid="test-todo-priority-indicator"
+          aria-hidden="true"
+        ></div>
+
         <div class="card-header">
           <div>
-            <h1>Todo</h1>
+            <h3>Priority</h3>
           </div>
           <span
-            class="badge badge-priority priority-high"
+            class="badge badge-priority"
             data-testid="test-todo-priority"
-            aria-label="Priority: High"
-          >
-            High
-          </span>
+          ></span>
         </div>
 
-        <section class="task-block">
-          <h2
-            id="todo-title"
-            data-testid="test-todo-title"
-            aria-label="todo-title"
+        <section class="task-block" style="order: -2">
+          <div class="task-header-row">
+            <h2
+              id="todo-title"
+              data-testid="test-todo-title"
+              aria-label="todo-title"
+            ></h2>
+            <button
+              type="button"
+              class="expand-toggle"
+              data-testid="test-todo-expand-toggle"
+              aria-expanded="true"
+              aria-controls="todo-collapsible"
+              aria-label="Toggle task details"
+            ></button>
+          </div>
+          <div
+            id="todo-collapsible"
+            data-testid="test-todo-collapsible-section"
+            class="collapsible-section"
           >
-            HNG Frontend Stage 0 task
-          </h2>
-          <p data-testid="test-todo-description" aria-label="todo-description">
-            Build a clean, modern Todo / Task Card component (or a small page
-            containing one card).
-          </p>
+            <p
+              data-testid="test-todo-description"
+              aria-label="todo-description"
+            ></p>
+          </div>
         </section>
 
-        <dl class="meta-grid" aria-label="Task details">
+        <dl class="meta-grid" style="order: -1" aria-label="Task details">
           <div class="meta-item">
             <dt>Deadline</dt>
             <dd>
               <time
                 aria-label="due-date"
                 data-testid="test-todo-due-date"
-                datetime="2026-04-20T17:00:00"
-              >
-                Due Apr 20, 2026
-              </time>
+              ></time>
             </dd>
           </div>
           <div class="meta-item">
@@ -61,24 +81,26 @@
                 data-testid="test-todo-time-remaining"
                 id="time-remaining"
                 aria-label="time-remaining"
-                datetime="2026-04-20T17:00:00"
                 aria-live="polite"
+              ></time>
+              <span
+                class="badge overdue-badge"
+                data-testid="test-todo-overdue-indicator"
+                role="status"
+                hidden
               >
-                Due soon
-              </time>
+                Overdue
+              </span>
             </dd>
           </div>
           <div class="meta-item">
             <dt>Status</dt>
             <dd>
               <span
-                class="badge badge-status status-in-progress"
+                class="badge badge-status"
                 data-testid="test-todo-status"
                 id="todo-status"
-                aria-label="Todo status"
-              >
-                In Progress
-              </span>
+              ></span>
             </dd>
           </div>
         </dl>
@@ -87,14 +109,27 @@
           <input
             data-testid="test-todo-complete-toggle"
             id="todo-complete-toggle"
-            aria-label="toggle completion sttus"
+            aria-label="toggle completion status"
             class="toggle-input"
             type="checkbox"
           />
-
           <label for="todo-complete-toggle" class="toggle-label"
             >Mark task as complete</label
           >
+        </div>
+
+        <div class="status-control-row">
+          <label for="todo-status-control" class="toggle-label">Status</label>
+          <select
+            id="todo-status-control"
+            data-testid="test-todo-status-control"
+            class="status-select"
+            aria-label="Change task status"
+          >
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Done">Done</option>
+          </select>
         </div>
 
         <section aria-labelledby="tags-heading">
@@ -106,16 +141,7 @@
             data-testid="test-todo-tags"
             role="list"
             aria-label="Task tags"
-          >
-            <li class="tag-chip" data-testid="test-todo-tag-hng">HNG</li>
-            <li class="tag-chip" data-testid="test-todo-tag-hng14">HNG 14</li>
-            <li class="tag-chip" data-testid="test-todo-tag-hng-stage-0">
-              HNG Stage 0
-            </li>
-            <li class="tag-chip" data-testid="test-todo-tag-hng-frontend">
-              HNG Frontend
-            </li>
-          </ul>
+          ></ul>
         </section>
 
         <div class="action-row" aria-label="Task actions">
